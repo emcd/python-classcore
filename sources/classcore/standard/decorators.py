@@ -52,7 +52,7 @@ def prepare_dataclass_for_instances(
     #       the slot or class attribute installed by the dataclass
     #       machinery, which addresses it by its plain name.
     behaviors_name_ = behaviors_name
-    annotations[ behaviors_name_ ] = set[ str ]
+    annotations[ behaviors_name_ ] = frozenset[ str ]
     setattr( cls, '__annotations__', annotations ) # in case of absence
     setattr( cls, behaviors_name_, __.dcls.field(
         compare = False, hash = False, init = False, repr = False ) )
