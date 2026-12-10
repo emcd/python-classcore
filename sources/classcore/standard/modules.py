@@ -203,7 +203,8 @@ def _seal_module(
      attributes_namer: _nomina.AttributesNamer,
      replacement_class: type[ __.types.ModuleType ],
 ) -> None:
-    behaviors = { _nomina.concealment_label, _nomina.immutability_label }
+    behaviors = frozenset( (
+        _nomina.concealment_label, _nomina.immutability_label ) )
     behaviors_name = attributes_namer( 'instance', 'behaviors' )
     module.__class__ = replacement_class
     _utilities.setattr0( module, behaviors_name, behaviors )
